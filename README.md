@@ -47,8 +47,10 @@ Opening the HTML files without Wrangler only shows the static pages. The API rou
 
 1. Push this repository to GitHub or GitLab.
 2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Build settings: framework preset **None**, build command **empty**, build output directory **`public`**.
-4. Deploy. Cloudflare detects the `functions/` folder at the repository root and deploys it with the site.
+3. Build settings: framework preset **None**, build command **empty**, build output directory **`public`**. The production site is already in `public/`; `npm run build` builds the preview scaffold, not this Pages site.
+4. Do not set a custom deploy command. Save and deploy; the Pages Git integration publishes the output directory and detects the `functions/` folder at the repository root.
+
+If the log says `Executing user deploy command: npx wrangler deploy`, remove that custom command. `wrangler deploy` targets Workers and fails for this Pages project. For a manual CLI deployment, use the `wrangler pages deploy` command below instead.
 
 ### Option 2: Wrangler (direct upload)
 
