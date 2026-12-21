@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ht">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Panèl admin (fo) - Labo Ghosty</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ale nan kontni an</a>
+    <div class="banner" role="note">Labo edikatif. Sit sa a vilnerab dapre konsepsyon. Pa antre vrè done pèsonèl.</div>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/"><img src="/assets/logo.png" alt="Ghosty" /><span>Labo Ghosty</span></a>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <h1>Panèl admin</h1>
+      <form id="login-form" class="challenge">
+        <div class="field"><label for="u">Non itilizatè</label><input id="u" name="username" type="text" autocomplete="off" autocapitalize="off" /></div>
+        <div class="field"><label for="p">Modpas</label><input id="p" name="password" type="password" autocomplete="off" /></div>
+        <button class="btn" type="submit">Konekte</button>
+        <p id="result" class="msg" aria-live="polite"></p>
+      </form>
+    </main>
+    <footer class="site-footer">Labo Ghosty &middot; Labo edikatif.</footer>
+    <script>
+      // VULN-A02-c1: this panel accepts default credentials (admin / admin) on the server side.
+      document.getElementById('login-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var result = document.getElementById('result');
+        fetch('/api/a02/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: document.getElementById('u').value, password: document.getElementById('p').value })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            result.className = 'msg ' + (data.ok ? 'ok' : 'bad');
+            result.textContent = data.ok ? data.message + ' Kòd konfimasyon: ' + data.flag : data.message || 'Erè.';
+          })
+          .catch(function () {
+            result.className = 'msg bad';
+            result.textContent = 'Pa ka rive jwenn sèvè a.';
+          });
+      });
+    </script>
+  </body>
+</html>

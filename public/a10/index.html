@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ht">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>A10 Mishandling of Exceptional Conditions - Labo Ghosty</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ale nan kontni an</a>
+    <div class="banner" role="note">Labo edikatif. Sit sa a vilnerab dapre konsepsyon. Pa antre vrè done pèsonèl.</div>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/"><img src="/assets/logo.png" alt="Ghosty" /><span>Labo Ghosty</span></a>
+        <nav class="site-nav" aria-label="Navigasyon prensipal">
+          <a href="/">&larr; Akèy</a>
+          <a href="/progres.html">Pwogrè</a>
+          <a href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener noreferrer">Referans OWASP</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <h1><span class="code-tag">A10</span>Mishandling of Exceptional Conditions</h1>
+      <section class="callout" aria-labelledby="ctx-title">
+        <h2 id="ctx-title">Kontèks</h2>
+        <p>Sistèm nan dwe reyaji byen lè yon bagay pa ale: erè pa dwe revele detay entèn, epi yon echèk pa dwe ouvri pòt la (fail open).</p>
+        <p>Ou ap pwovoke erè nan yon kalkilatè fo ak yon peman fo. Nan fen paj la, ou jwenn yon bilan 10 jou.</p>
+      </section>
+      <div id="extra-top"></div>
+      <div id="challenges"></div>
+      <div id="extra-bottom"></div>
+      <section class="callout" aria-labelledby="bilan-title">
+        <h2 id="bilan-title">Bilan 10 jou</h2>
+        <p>Bravo pou chemen ou fè! Men yon rezime 10 kategori OWASP Top 10:2025 ou te travay:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modil</th><th>Ide prensipal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A01</strong> Broken Access Control</td><td>Tcheke dwa chak itilizatè sou sèvè a, pou chak demann.</td></tr>
+              <tr><td><strong>A02</strong> Security Misconfiguration</td><td>Chanje paramèt pa defo, retire fichye backup, minimize sa ki ekspoze.</td></tr>
+              <tr><td><strong>A03</strong> Software Supply Chain Failures</td><td>Konnen dependans ou yo, mete yo ajou, itilize SRI ak sous ou fè konfyans.</td></tr>
+              <tr><td><strong>A04</strong> Cryptographic Failures</td><td>Hash modpas ak yon algoritm fò ak sel. Base64 se pa chifreman.</td></tr>
+              <tr><td><strong>A05</strong> Injection</td><td>Itilize rekèt paramètrize epi eskape sòti a (output encoding).</td></tr>
+              <tr><td><strong>A06</strong> Insecure Design</td><td>Panse règ metye ak abi posib depi konsepsyon an.</td></tr>
+              <tr><td><strong>A07</strong> Authentication Failures</td><td>Mesaj jenerik, limit tantativ, sesyon aleatwa ak cookie byen konfigire.</td></tr>
+              <tr><td><strong>A08</strong> Software or Data Integrity Failures</td><td>Verifye siyati, rekalkile sou sèvè, siyen done kliyan yo (HMAC).</td></tr>
+              <tr><td><strong>A09</strong> Security Logging &amp; Alerting Failures</td><td>Anrejistre evènman sekirite, pa mete done sansib nan logs, mete alèt.</td></tr>
+              <tr><td><strong>A10</strong> Mishandling of Exceptional Conditions</td><td>Mesaj erè jenerik, echwe an sekirite (fail closed), jere tout ka limit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Pwochen etap: retounen nan <a href="/progres.html">paj pwogrè a</a> pou wè si ou fini tout defi yo.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">Labo Ghosty &middot; Labo edikatif &middot; <a href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank" rel="noopener noreferrer">Referans ofisyèl OWASP A10</a></footer>
+    <script src="/assets/js/app.js"></script>
+    <script src="/a10/module.js"></script>
+  </body>
+</html>

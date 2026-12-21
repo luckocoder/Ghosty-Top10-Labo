@@ -1,0 +1,11 @@
+{
+  "app": "ghosty-demo-app",
+  "DB_PASSWORD": "FAKE-DB-PASSWORD-lab-only",
+  "JWT_SECRET": "FAKE-JWT-SECRET-lab-only",
+  "API_KEY": "FAKE-API-KEY-lab-only",
+  "SMTP_USER": "mailer@ghosty.test",
+  "ADMIN_EMAIL": "admin@ghosty.test",
+  "THEME_COLOR": "#0F2F5B",
+  "PAGE_TITLE": "Labo Ghosty",
+  "LAB_FLAG": "GHOSTY{a02-c2-e47b}"
+}

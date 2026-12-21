@@ -1,0 +1,7 @@
+name = "labo-ghosty"
+pages_build_output_dir = "public"
+compatibility_date = "2025-11-01"
+
+# Optional: set LAB_SECRET as an environment variable / secret in the
+# Cloudflare dashboard (or in a local .dev.vars file). A hard-coded fallback
+# is used when it is missing, so the lab works with zero configuration.
