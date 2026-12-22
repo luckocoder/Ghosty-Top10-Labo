@@ -29,10 +29,28 @@
         </div>
         <div class="progress-bar" role="presentation" style="margin-top:0.7rem"><span id="total-bar"></span></div>
       </div>
+
       <div id="progress-root"></div>
+
+      <section class="callout share-panel" aria-labelledby="share-title">
+        <h2 id="share-title">Pataje pwogrè ou</h2>
+        <p class="muted small">Fè yon imaj PNG ak yon QR code pou pataje pwogrè ou. Ni imaj la ni QR la pa gen kòd konfimasyon (flag) ni done pèsonèl; QR la ouvri yon badj ki li sèlman, san li pa chanje pwogrè ou.</p>
+        <div class="btn-row">
+          <button id="share-generate" type="button" class="btn">Fè badj pou pataje</button>
+          <a id="share-download" class="btn secondary" download="labo-ghosty-pwogre.png" hidden>Telechaje PNG</a>
+          <button id="share-copy-img" type="button" class="btn secondary" hidden>Kopye imaj la</button>
+          <button id="share-copy-link" type="button" class="btn secondary" hidden>Kopye lyen badj la</button>
+        </div>
+        <div id="share-result" class="share-result" hidden>
+          <img id="share-preview" alt="Aperçu badj pwogrè Labo Ghosty" />
+          <pre id="share-status" class="out" aria-live="polite"></pre>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">Labo Ghosty &middot; Labo edikatif.</footer>
     <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/qrcode.min.js" integrity="sha384-ZeFMq0dr8yqgLYEiGIzHvpbAWvpNFlOUbIJqtaCM9wrrZBiYFhmI7WNxi4yPo8VJ" crossorigin="anonymous"></script>
+    <script src="/assets/js/share.js"></script>
   </body>
 </html>

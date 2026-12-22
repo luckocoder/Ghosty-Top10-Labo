@@ -69,6 +69,14 @@ Run this command from the repository root. Wrangler finds `functions/` next to `
 - Wrangler: `npx wrangler pages secret put LAB_SECRET --project-name labo-ghosty`
 - Local: create a `.dev.vars` file at the repository root containing `LAB_SECRET=some-fake-value`.
 
+## Sharing progress (client-only, no backend change)
+
+`public/progres.html` includes a **"Pataje pwogrè ou"** panel powered by `public/assets/js/share.js` and a locally vendored QR encoder (`public/assets/js/qrcode.min.js`, qrcode-generator 1.4.4, MIT, loaded with SRI). No Pages Function, API route, database or outbound request is involved, so `functions/` can stay untouched in production.
+
+- The 31 challenge results are encoded as a 31-bit hex mask in the URL **fragment** (`/progres.html#g1=...`). Browsers never send fragments to the server, so no progress data reaches the backend.
+- Clicking **"Fè badj pou pataje"** draws a 1200×630 PNG card with the module breakdown and a QR code pointing to a read-only badge URL; the user can download the PNG, copy the image, or copy the link.
+- The badge view only shows counts; it never writes to `localStorage`, and no flag (`GHOSTY{...}`), log or cookie value is ever included in the image or the QR.
+
 ## Assets
 
 Put your logo at `public/assets/logo.png`. A placeholder reproducing the Ghosty mark is included. Replace it with the official file.
